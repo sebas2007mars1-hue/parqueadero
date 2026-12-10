@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Estudiantes | Sistema de Parqueadero CTPI{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/tablas.css' %}">
+{% endblock %}
+
+{% block contenido %}
+<section class="cabecera">
+    <h1>Gestión de Estudiantes</h1>
+    <p>Estudiantes autorizados para ingresar al parqueadero institucional.</p>
+</section>
+
+<section class="contenedor-tabla">
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Documento</th>
+                <th>Nombre</th>
+                <th>Programa</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for estudiante in estudiantes %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ estudiante.documento }}</td>
+                <td>{{ estudiante.nombre }}</td>
+                <td>{{ estudiante.programa }}</td>
+                <td>
+                    {% if estudiante.estado == 'Activo' %}
+                    <span class="badge badge-activo">{{ estudiante.estado }}</span>
+                    {% else %}
+                    <span class="badge badge-inactivo">{{ estudiante.estado }}</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

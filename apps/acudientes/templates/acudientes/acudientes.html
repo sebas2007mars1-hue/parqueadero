@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Acudientes | Sistema de Parqueadero CTPI{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/tablas.css' %}">
+{% endblock %}
+
+{% block contenido %}
+<section class="cabecera">
+    <h1>Gestión de Acudientes</h1>
+    <p>Consulta de acudientes asociados a los estudiantes registrados en el sistema.</p>
+</section>
+
+<section class="contenedor-tabla">
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Cédula</th>
+                <th>Nombre</th>
+                <th>Teléfono</th>
+                <th>Correo Electrónico</th>
+                <th>Parentesco</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for acudiente in acudientes %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ acudiente.cedula }}</td>
+                <td>{{ acudiente.nombre }}</td>
+                <td>{{ acudiente.telefono }}</td>
+                <td>{{ acudiente.correo }}</td>
+                <td>
+                    {% if acudiente.parentesco == 'Madre' %}
+                    <span class="badge badge-activo">{{ acudiente.parentesco }}</span>
+                    {% elif acudiente.parentesco == 'Padre' %}
+                    <span class="badge badge-info">{{ acudiente.parentesco }}</span>
+                    {% else %}
+                    <span class="badge badge-warning">{{ acudiente.parentesco }}</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

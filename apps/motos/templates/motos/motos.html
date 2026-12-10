@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Motos | Sistema de Parqueadero CTPI{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/tablas.css' %}">
+{% endblock %}
+
+{% block contenido %}
+<section class="cabecera">
+    <h1>Gestión de Motos</h1>
+    <p>Consulta de motocicletas autorizadas para ingresar al parqueadero institucional.</p>
+</section>
+
+<section class="contenedor-tabla">
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Placa</th>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Color</th>
+                <th>SOAT</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for moto in motos %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ moto.placa }}</td>
+                <td>{{ moto.marca }}</td>
+                <td>{{ moto.modelo }}</td>
+                <td>{{ moto.color }}</td>
+                <td>
+                    {% if moto.soat %}
+                    <span class="badge badge-activo">Vigente</span>
+                    {% else %}
+                    <span class="badge badge-inactivo">Vencido</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

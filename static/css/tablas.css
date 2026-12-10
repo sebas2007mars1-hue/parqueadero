@@ -1,0 +1,72 @@
+/* CABECERA DE LA PÁGINA */
+.cabecera{
+    margin-bottom: 30px;
+}
+.cabecera h1{
+    color: #00304D;
+    margin-bottom: 10px;
+}
+.cabecera p{
+    color: #666;
+}
+/* CONTENEDOR DE TABLAS */
+.contenedor-tabla{
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+    overflow-x: auto;
+}
+/* TABLAS GENERALES */
+.tabla{
+    width: 100%;
+    border-collapse: collapse;
+}
+.tabla thead{
+    background: #00304D;
+    color: white;
+}
+.tabla th{
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+}
+.tabla td{
+    padding: 15px;
+    border-bottom: 1px solid #e5e5e5;
+}
+.tabla tbody tr:hover{
+    background: #f4f6f9;
+}
+/* BADGES */
+.badge{
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: .85rem;
+    font-weight: bold;
+}
+.badge-activo{
+    background: #d1fae5;
+    color: #065f46;
+}
+.badge-inactivo{
+    background: #fee2e2;
+    color: #991b1b;
+}
+.badge-info{
+    background: #dbeafe;
+    color: #1e40af;
+}
+.badge-warning{
+    background: #fef3c7;
+    color: #92400e;
+}
+/* RESPONSIVE */
+@media (max-width:768px){
+    .contenedor-tabla{
+        overflow-x: auto;
+    }
+    .tabla{
+        min-width: 700px;
+    }
+}
