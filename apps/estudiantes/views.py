@@ -1,29 +1,22 @@
-from django.shortcuts import render
+from django.shortcuts import redirect, render
+from .forms import EstudianteForm
+from .models import Estudiante
 
 
-def lista_estudiantes(request):
-    estudiantes = [
-        {
-            "documento": "100123456",
-            "nombre": "Juan Pérez",
-            "programa": "ADSO",
-            "estado": "Activo",
-        },
-        {
-            "documento": "100234567",
-            "nombre": "María López",
-            "programa": "Análisis de Datos",
-            "estado": "Activo",
-        },
-        {
-            "documento": "100345678",
-            "nombre": "Carlos Gómez",
-            "programa": "Redes de Datos",
-            "estado": "Inactivo",
-        },
-    ]
-
-    contexto = {
-        "estudiantes": estudiantes,
-    }
+def listar_estudiantes(request):
+    estudiantes = Estudiante.objects.all()
+    contexto = {"estudiantes": estudiantes}
     return render(request, "estudiantes/estudiantes.html", contexto)
+
+
+def crear_estudiante(request):
+    if request.method == "POST":
+        formulario = EstudianteForm(request.POST)
+        if formulario.is_valid():
+            formulario.save()
+            return redirect("listar_estudiantes")
+    else:
+        formulario = EstudianteForm()
+
+    contexto = {"formulario": formulario}
+    return render(request, "estudiantes/estudiante_form.html", contexto)

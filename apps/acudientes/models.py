@@ -1,9 +1,7 @@
-
 from django.db import models
 
 
 class Acudiente(models.Model):
-
     cedula = models.CharField(max_length=10, unique=True)
     nombre = models.CharField(max_length=100)
     tipo = models.CharField(max_length=20)
@@ -15,6 +13,6 @@ class Acudiente(models.Model):
         return self.nombre
 
     class Meta:
-        db_table = 'tbl_acudiente'
-        verbose_name = 'Acudiente'
-        verbose_name_plural = 'Acudientes'
+        db_table = "tbl_acudiente"
+        verbose_name = "Acudiente"
+        verbose_name_plural = "Acudientes"

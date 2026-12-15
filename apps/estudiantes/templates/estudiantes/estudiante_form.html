@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+Registrar Estudiante | Sistema de Parqueadero CTPI
+{% endblock %}
+
+{% block contenido %}
+<section class="cabecera">
+    <h1>Registrar Estudiante</h1>
+    <p>Complete la información requerida para registrar un nuevo estudiante.</p>
+</section>
+
+<section>
+    <form method="post">
+        {% csrf_token %}
+        {{ formulario.as_p }}
+        <button type="submit">Guardar</button>
+    </form>
+</section>
+{% endblock %}
